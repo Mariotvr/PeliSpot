@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InicioSesion;
+use App\Http\Controllers\Registro;
+use App\Http\Controllers\Items;
 
 Route::get('/', function () {
     return view('welcome');
@@ -11,26 +14,24 @@ Route::get('index', function() {
     return view(index);
 });
 
+// Rutas de /api/
 Route::prefix('api')->group(function () {
-    Route::post('register', function () {
+    // Rutas de la página de registro
+    Route::controller(Registro::class)->group(function () {
+        Route::get('registro', 'get');
+        Route::post('registro', 'post');
+    });
 
+    // Rutas de la página de Inicio de Sesión
+    Route::controller(InicioSesion::class)->group(function () {
+        Route::get('login', 'get');
+        Route::post('login', 'post');      
     });
-    Route::get('login', function () {
-        return view(vista_login);
-    });
-    Route::post('login', function () {
 
-    });
-    Route::get('items', function () {
-        return view(vista_items);
-    });
-    Route::post('login', function () {
-
-    });
-    Route::put('items/{id}', function () {
-        
-    });
-    Route::delete('items/{id}', function () {
-        
+    // Rutas de la página de Items
+    Route::controller(Items::class)->group(function () {
+        Route::get('items', 'get');
+        Route::put('items/{id}', 'put');
+        Route::delete('items/{id}', 'delete');
     });
 });
