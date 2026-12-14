@@ -6,6 +6,7 @@ DEFAULT COLLATE utf8mb4_unicode_ci;
 USE pelispot; 
 
 
+
 CREATE TABLE usuarios ( 
   id                  INT PRIMARY KEY AUTO_INCREMENT, 
   nombre_usuario      VARCHAR(20) NOT NULL UNIQUE, 
